@@ -2,9 +2,13 @@
 
 **Repozytorium:** [GitHub](https://github.com/userofpi/tds)
 
-**Aplikacja:** Claude Code (VS Code) · **Model:** Claude Opus 5.5 · **Poziom rozumowania:** high
+**Aplikacja:** Claude Code (VS Code) · **Model:** Claude Opus 5.5 · **Poziom rozumowania:** high (1–2.12), xhigh (9.12)
 
-**Zapis sesji:** [sesje/01-claude-code-lab2.jsonl](sesje/01-claude-code-lab2.jsonl), czyli natywny zapis sesji Claude Code (JSONL). Po eksporcie podmieniono tylko adres e-mail na `[e-mail usunięty]`. Reszta zapisu jest niezmieniona.
+**Zapisy sesji:** natywne zapisy sesji Claude Code (JSONL):
+- [sesje/01-claude-code-lab2.jsonl](sesje/01-claude-code-lab2.jsonl): pierwsza próba z 1.12, przerwana przeze mnie po kilku sekundach;
+- [sesje/02-claude-code-lab2.jsonl](sesje/02-claude-code-lab2.jsonl): właściwa sesja (1–9.12).
+
+Po eksporcie podmieniono tylko adres e-mail na `[e-mail usunięty]` i nazwę komputera na `[usunięte]`. Reszta zapisów jest niezmieniona.
 
 ## 1. Cel i zakres
 
@@ -60,9 +64,9 @@ Wykonano jedną małą próbę, tylko na train i z ustawieniami dobranymi na oko
 
 | Krok | Potrzebuje | Powstaje | Do czego służy dalej |
 |---|---|---|---|
-| 1. Wczytanie i kontrola danych | pliki CSV, manifest | sprawdzone wiadomości, etykiety i identyfikatory | wejście do kroków 2, 4 i 7 |
+| 1. Wczytanie i kontrola danych | pliki CSV, manifest | sprawdzone wiadomości, etykiety i identyfikatory | wejście do kroków 2, 3, 4, 7 i 8 |
 | 2. Przygotowanie tekstu | tekst z kroku 1 | tekst po normalizacji; zapisane reguły | te same reguły działają przy ocenie i na nowych wiadomościach |
-| 3. Grupy podobnych wiadomości | train i validation, bez etykiet | lista prawie-duplikatów i wspólnych wątków | podział w kroku 4 i dodatkowy wynik w kroku 7 |
+| 3. Grupy podobnych wiadomości | train i validation, bez etykiet | lista prawie-duplikatów i wspólnych wątków | podział w kroku 4 i dodatkowy wynik w kroku 8 |
 | 4. Walidacja krzyżowa na train | kroki 2 i 3, etykiety train | wybrany model, regularyzacja, wariant tekstu i próg | ustawienia do kroku 5 |
 | 5. Uczenie końcowe | cały train i ustawienia z kroku 4 | słownik z IDF, wagi i wyraz wolny | komplet zapisywany w kroku 6 |
 | 6. Zapis | kroki 2, 4 i 5 | reguły tekstu, słownik z IDF, wagi, wyraz wolny i próg | bez nich nie da się powtórzyć klasyfikacji |
