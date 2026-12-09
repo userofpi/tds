@@ -54,7 +54,7 @@ Regresja logistyczna przypisuje każdemu słowu wagę. Mnoży wagi przez wartoś
 | Założenie | wkłady słów sumują się | słowa niezależne od siebie w ramach klasy |
 | Prawdopodobieństwo | zwykle bardziej użyteczne do ustawienia progu | często przesadnie pewne |
 
-Regresję wybrano, bo próg pozwala ograniczać błędne oznaczanie prawidłowej poczty, a wagi można odczytać i sprawdzić, na czym model się opiera. Naiwny Bayes jest prostszy i może okazać się lepszy, dlatego porównamy oba modele (punkt 5).
+Regresję wybrano, bo jej prawdopodobieństwa są zwykle mniej skrajne niż u naiwnego Bayesa. Dzięki temu łatwiej ustawić próg, który ogranicza błędne oznaczanie prawidłowej poczty. Regresja nie zakłada też niezależności słów, a jej wagi uczą się wspólnie, więc słowa często występujące razem nie są liczone podwójnie. Naiwny Bayes jest prostszy i może okazać się lepszy, dlatego porównamy oba modele (punkt 5).
 
 Wykonano jedną małą próbę, tylko na train i z ustawieniami dobranymi na oko, aby zobaczyć, czego model się uczy. Wysokie wagi w stronę spamu dostały m.in. `!`, `you`, `$` i `free`, a w stronę hamu m.in. `date`, `url` i `re`. Dlatego linie `URL:` i `Date:` będą usuwane, a pozostałe ślady źródła sprawdzane. Próba nie mierzy jakości rozwiązania.
 
@@ -94,7 +94,7 @@ Sama trafność nie wystarczy: odpowiedź „zawsze ham” daje 66,7% przy zerow
 
 Wyniki podajemy także jako liczby, bo jeden przeoczony spam zmienia recall o 5 punktów procentowych, a jeden fałszywy alarm zmienia odsetek o 2,5 punktu. Różnic rzędu jednej lub dwóch wiadomości nie uznajemy za rozstrzygające.
 
-**Dodatkowy wynik.** Pięć wiadomości validation (same spamy) ma prawie-duplikat w train (wspólne ciągi pięciu słów, podobieństwo co najmniej 0,5), np. „Low Price Smokes” i „Discount Smokes”. Siedem ma w train wiadomość o tym samym temacie (6 ham, 1 spam). Łącznie to 11 różnych wiadomości. Te same miary policzymy też bez nich: na 15 spamach i 34 hamach. Podział pozostaje bez zmian.
+**Dodatkowy wynik.** Pięć wiadomości validation (same spamy) ma prawie-duplikat w train (miara Jaccarda na ciągach pięciu kolejnych słów co najmniej 0,5, czyli wspólne ciągi stanowią co najmniej połowę wszystkich ciągów obu wiadomości), np. „Low Price Smokes” i „Discount Smokes”. Siedem ma w train wiadomość o tym samym temacie (6 ham, 1 spam). Łącznie to 11 różnych wiadomości. Te same miary policzymy też bez nich: na 15 spamach i 34 hamach. Podział pozostaje bez zmian.
 
 ## 5. Niewiadome i możliwe korekty
 
