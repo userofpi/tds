@@ -4,11 +4,9 @@
 
 **Aplikacja:** Claude Code (VS Code) · **Model:** Claude Opus 5.5 · **Poziom rozumowania:** high (1–2.12), xhigh (9.12)
 
-**Zapisy sesji:**
-- [sesje/01-claude-code-lab2.jsonl](sesje/01-claude-code-lab2.jsonl): pierwsza próba z 1.12, przerwana przeze mnie po kilku sekundach (natywny zapis JSONL);
-- [sesje/02-claude-code-lab2.txt](sesje/02-claude-code-lab2.txt): właściwa sesja (1–9.12), eksport `/export` z Claude Code.
+**Zapis sesji:** [sesje/02-claude-code-lab2.txt](sesje/02-claude-code-lab2.txt), czyli właściwa sesja (1–9.12) w eksporcie `/export` z Claude Code. Sesja 01, pierwsza próba z 1.12 przerwana przeze mnie po kilku sekundach, nie została dołączona.
 
-Po eksporcie podmieniono tylko adres e-mail na `[e-mail usunięty]` i nazwę komputera na `[usunięte]`. Zapis 02 kończy się na poleceniu ponownego eksportu z 9.12, w tym samym miejscu co wcześniej oddany plik JSONL. Pominięto dalszą część dotyczącą zmiany formatu zapisu. Poza tym zapisy są niezmienione.
+Po eksporcie podmieniono tylko nazwę komputera na `[usunięte]`. Zapis kończy się na poleceniu ponownego eksportu z 9.12, w tym samym miejscu co wcześniej oddany plik JSONL. Pominięto dalszą część dotyczącą zmiany formatu zapisu. Poza tym zapisy są niezmienione.
 
 ## 1. Cel i zakres
 
