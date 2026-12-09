@@ -2,7 +2,16 @@
 
 **Repozytorium:** [GitHub](https://github.com/userofpi/tds)
 
-**Aplikacja:** Claude Code (VS Code) · **Model:** Claude Opus 5.5 · **Poziom rozumowania:** high
+**Aplikacja:** Claude Code (VS Code) · **Model:** Claude Opus 5.5 · **Poziom rozumowania:** high (sesja 01), xhigh (sesja 02)
+
+**Zapis sesji:** [01 – wykonanie zadania (30.11–1.12)](sesje/01-claude-code-lab1.txt), [02 – poprawki (9.12)](sesje/02-claude-code-lab1.txt)
+
+## Poprawki z 9.12
+
+- Zapis sesji 01 to teraz pełny eksport z Claude Code (`/export`). Wcześniej oddany plik JSONL był ucięty o 17:29 i nie obejmował pisania sprawozdania ani przygotowania repozytorium. W eksportach sesji zamaskowano tylko nazwisko, nazwę klucza SSH i nazwę komputera.
+- Uzupełniłem brakujący krok etapu 1: obejrzenie jednej wiadomości z `exercise.csv` (punkt 2).
+- Powtórzyłem etap 2, ponieważ 30.11 przewidywanie i wybór operacji podał agent, a nie ja (punkt 5). Końcowy raport pochodzi z przebiegu z 9.12.
+- 1.12 folder `project/` przeniesiono do `lab1/project/`. Ścieżki z przebiegu z 30.11 w punkcie 2 wskazują dawne położenie.
 
 ## 1. Wynik, granice i odbiór zadania
 
@@ -10,11 +19,11 @@ Zadanie polegało na utworzeniu raportu `project/results/exercise-summary.json` 
 
 W etapie 1 dozwolone było odczytywanie plików, uruchomienie skryptu i testu oraz zapis raportu, bez zmieniania kodu, danych i testów. W etapie 2 można było dodatkowo zmienić jedną etykietę i odświeżyć raport.
 
-Odbiór obejmował wskazanie wejścia i miejsca zapisu raportu, odczyt jego treści, podanie wykonanego polecenia, wyniku procesu i testu oraz zgłoszenie niewykonanych kroków. Zakres został omówiony z agentem przed uruchomieniem. W zapisie nie ma osobnego potwierdzenia jego formalnej akceptacji ani obejrzenia jednej rzeczywistej wiadomości z `exercise.csv`; ten ostatni krok pozostał do uzupełnienia.
+Odbiór obejmował wskazanie wejścia i miejsca zapisu raportu, odczyt jego treści, podanie wykonanego polecenia, wyniku procesu i testu oraz zgłoszenie niewykonanych kroków. Zakres został omówiony z agentem przed uruchomieniem. W zapisie nie ma osobnego potwierdzenia jego formalnej akceptacji. Obejrzenie jednej wiadomości z `exercise.csv` uzupełniłem 9.12 (punkt 2).
 
 ## 2. Utworzenie raportu
 
-Agent wykonał polecenia lokalnie na moim komputerze z macOS (ARM64), za pomocą narzędzia Bash w Claude Code (rozszerzenie VS Code). Model wybrał polecenie, aplikacja obsłużyła wywołanie narzędzia, komputer wykonał skrypt w Pythonie, a wynik procesu wrócił do modelu. Obliczenia wykonał więc program na komputerze, a nie sam model. Sprawdził katalog roboczy (`pwd`) i wersję Pythona (`python3 --version`). Katalog roboczy to `/Users/maciek/Uczelnia/TDS/project`, a wersja Pythona podana w sesji i raporcie to `3.15.2`.
+Agent wykonał polecenia lokalnie na moim komputerze z macOS (ARM64), za pomocą narzędzia Bash w Claude Code (rozszerzenie VS Code). Model wybrał polecenie, aplikacja obsłużyła wywołanie narzędzia, komputer wykonał skrypt w Pythonie, a wynik procesu wrócił do modelu. Obliczenia wykonał więc program na komputerze, a nie sam model. Sprawdził katalog roboczy (`pwd`) i wersję Pythona (`python3 --version`). Katalog roboczy to `/Users/maciek/Uczelnia/TDS/project`, a wersja Pythona podana w sesji i raporcie to `3.15.2`. Przebiegi z 9.12 wykonano po przeniesieniu folderu, w `/Users/maciek/Uczelnia/TDS/lab1/project`, z tą samą wersją Pythona.
 
 Zgodnie z instrukcją w `README.md` (linie 22–41) uruchomiono:
 
@@ -22,13 +31,15 @@ Zgodnie z instrukcją w `README.md` (linie 22–41) uruchomiono:
 python3 describe_data.py --data data/exercise.csv --out results/exercise-summary.json
 ```
 
-Proces zakończył się kodem wyjścia `0`. Pierwszy udokumentowany przebieg dał 8 wiadomości, w tym 5 `ham` (zwykła poczta) i 3 `spam` (niechciana poczta). Są to liczby rekordów CSV, a nie fizycznych linii pliku. Pole `message_id` identyfikuje wiadomość, `text` zawiera jej treść, a `label` określa przypisaną etykietę.
+Proces zakończył się kodem wyjścia `0`. Pierwszy udokumentowany przebieg dał 8 wiadomości, w tym 5 `ham` (zwykła poczta) i 3 `spam` (niechciana poczta). Są to liczby rekordów CSV, a nie fizycznych linii pliku.
+
+9.12 obejrzałem jedną wiadomość: `exercise-008` (linie 187–203 w `data/exercise.csv`, etykieta `ham`, pytanie z listy dyskusyjnej o system Solaris). Moje wyjaśnienie pól: `message_id` to identyfikator wiadomości, `text` to jej zawartość, a `label` to etykieta, czyli informacja, czy wiadomość jest spamem, czy nie. Agent uzupełnił, że w tym rekordzie `text` obejmuje temat (`Subject:`) i treść oraz zajmuje 17 fizycznych linii, ale jest jedną wiadomością, bo stoi w cudzysłowie. Etykietę nadali autorzy zbioru, a program tylko ją liczy.
 
 Raport odczytano po zakończeniu procesu. Pole `input_file` wskazywało właściwy plik `data/exercise.csv` (ścieżka bezwzględna). Suma kontrolna `input_sha256` była zgodna z wynikiem `shasum -a 256 data/exercise.csv`. W raporcie zapisano również informacje o interpreterze i katalogu roboczym.
 
 Przed uruchomieniem istniał już raport, którego wcześniejszej treści agent nie odczytał. Wynik etapu 1 powiązano jednak z nowym przebiegiem na podstawie kodu wyjścia `0`, komunikatu `Messages: 8; labels: {'ham': 5, 'spam': 3}` oraz czasu modyfikacji pliku (16:55:11). Sama obecność pliku nie potwierdza udanego uruchomienia.
 
-**Końcowy raport po etapie 2:** [exercise-summary.json](https://github.com/userofpi/tds/blob/main/lab1/project/results/exercise-summary.json).
+**Końcowy raport po etapie 2:** [exercise-summary.json](https://github.com/userofpi/tds/blob/main/lab1/project/results/exercise-summary.json) (przebieg z 9.12, 16:03:59): 8 wiadomości, 4 `ham` i 4 `spam`.
 
 ## 3. Wyjaśnienie fragmentu kodu i mały przypadek
 
@@ -71,18 +82,22 @@ Test korzysta z osobnego pliku `tests/fixtures/messages.csv`, zawierającego trz
 
 ## 5. Zmiana etykiety i ponowne wykonanie
 
-W pliku `data/exercise.csv` zmieniono etykietę wiadomości o identyfikatorze `exercise-001` z `ham` na `spam` (linia 24). Była to celowa zmiana ćwiczeniowa, a nie ponowna ocena treści wiadomości. Agent wykonał kopię pliku przed edycją, a następnie porównał pliki i poszczególne rekordy, potwierdzając zmianę tylko jednego pola `label`.
+**30.11.** Zmieniono etykietę `exercise-001` z `ham` na `spam`, a raport po ponownym uruchomieniu (17:29:28) pokazał 8 wiadomości: 4 `ham` i 4 `spam`. Przewidywanie i wybór operacji podał jednak wtedy agent, zanim sam cokolwiek przewidziałem. Dlatego 9.12 powtórzyłem etap 2 (sesja 02).
 
-Oczekiwany skutek tej zmiany to zmniejszenie liczby `ham` o jeden, zwiększenie liczby `spam` o jeden i pozostawienie całkowitej liczby wiadomości bez zmian. Takie przewidywanie ustalono z pomocą agenta przed ponownym wykonaniem skryptu. W sesji liczby i uzasadnienie podał agent, a nie ja samodzielnie.
+**Powrót do stanu wyjściowego.** Agent przywrócił etykietę `exercise-001` na `ham`. Suma SHA-256 pliku wróciła do `95e9049f…` zapisanej w `data/manifest.json`, czyli plik jest identyczny z oryginałem. Skrypt uruchomiony o 15:49:06 zakończył się kodem `0` i zapisał raport: 8 wiadomości, 5 `ham`, 3 `spam`.
 
-Po zmianie etykiety agent zatrzymał pracę bez uruchamiania programu i testu oraz bez modyfikowania raportu. Stary raport nie aktualizował się automatycznie: nadal wskazywał 5 `ham` i 3 `spam`, mimo zmienionego CSV. Dlatego należało ponownie uruchomić polecenie z punktu 2, sprawdzić kod wyjścia, odczytać raport i porównać jego sumę SHA-256 oraz liczebności z aktualnym CSV. Agent wykonał również niezależne zliczenie etykiet parserem CSV. Nie ponawiano testu, ponieważ kod i dane testowe pozostały bez zmian, a test nie korzysta z `exercise.csv`. Liczebności w JSON nie były poprawiane ręcznie.
+**Zmiana etykiety.** Wybrałem wiadomość `exercise-001` i zleciłem zmianę jej etykiety z `ham` na `spam` (15:53:09, linia 24). Była to celowa zmiana ćwiczeniowa, a nie ponowna ocena treści wiadomości. Agent wykonał kopię pliku przed edycją i porównał pliki: zmieniła się tylko linia 24 i tylko pole `label`, a pozostałe 7 rekordów jest bez zmian. Programu, testu ani raportu wtedy nie uruchamiano.
 
-| Pole | Przed zmianą (16:55:11) | Oczekiwany wynik | Po ponownym wykonaniu (17:29:28) |
+**Moje przewidywanie i wybór operacji, przed uruchomieniem.** Raport z 15:49:06 nie opisywał już aktualnych danych. Przewidziałem 4 `ham`, 4 `spam` i łącznie 8 wiadomości. Najpierw chciałem uruchomić test, ale test nie czyta `exercise.csv`, tylko swoje dane testowe, więc nie odświeżyłby raportu. Przyjąłem propozycję agenta: ponownie uruchomić skrypt i sprawdzić kod wyjścia, odczytać raport i porównać go z przewidywaniem, a następnie powiązać raport z tym uruchomieniem przez sumę SHA-256, godzinę zapisu i wyjście skryptu. Testu nie ponawiano, ponieważ kod i dane testowe pozostały bez zmian.
+
+**Wynik.** Skrypt uruchomiony o 16:03:59 zakończył się kodem `0` i wypisał `Messages: 8; labels: {'ham': 4, 'spam': 4}`. Raport zapisano o 16:03:59, czyli po zmianie etykiety. Jego `input_sha256` to `7dc8080df480e67e5361218ae0e75f26c963ede9d72788985b25cedb818b8152` i zgadza się z `shasum -a 256` pliku po zmianie. Niezależne zliczenie etykiet parserem CSV dało 4 `ham` i 4 `spam`. Liczebności w JSON nie były poprawiane ręcznie.
+
+| Pole | Przed zmianą (15:49:06) | Moje przewidywanie | Po ponownym wykonaniu (16:03:59) |
 |---|---:|---:|---:|
 | `total_messages` | 8 | 8 | 8 |
 | `ham` | 5 | 4 | 4 |
 | `spam` | 3 | 4 | 4 |
 
-Końcowy przebieg zakończył się kodem `0`, a raport zgadzał się z przewidywaniem. Suma SHA-256 po zmianie to `7dc8080df480e67e5361218ae0e75f26c963ede9d72788985b25cedb818b8152` i jest zgodna z niezależnym obliczeniem. Przed zmianą suma zaczynała się od `95e9049f`. Kod, testy i pozostałe dane nie zostały zmienione. Suma zapisana w `data/manifest.json` pozostała nieaktualna po celowej edycji danych ćwiczeniowych.
+Kod, testy i pozostałe dane nie zostały zmienione. Suma zapisana w `data/manifest.json` pozostała nieaktualna po celowej edycji danych ćwiczeniowych.
 
 Na kopii ćwiczeniowej można celowo zmienić etykietę, aby sprawdzić działanie programu. Przy ważnych danych należałoby najpierw uzyskać zgodę na zmianę, zabezpieczyć oryginał i pracować na kopii, aby nie utracić danych ani ich pierwotnego znaczenia.
