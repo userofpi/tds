@@ -8,7 +8,8 @@
 
 ## Poprawki z 9.12
 
-- Zapis sesji 01 to teraz pełny eksport z Claude Code (`/export`). Wcześniej oddany plik JSONL był ucięty o 17:29 i nie obejmował pisania sprawozdania ani przygotowania repozytorium. W eksportach sesji zamaskowano tylko nazwisko, nazwę klucza SSH i nazwę komputera.
+- Zapis sesji 01 to teraz pełny eksport z Claude Code (`/export`). Wcześniej oddany plik JSONL był ucięty o 17:29 i nie obejmował przygotowania repozytorium ani uzupełnienia linków w sprawozdaniu. Samo sprawozdanie z 30.11 powstało poza sesją Claude Code (plik z 17:56). Na pytanie agenta o inne sesje z agentem odpowiedziałem, że ich nie było (sesja 01).
+- Oba eksporty sesji zamaskowano już po ich wygenerowaniu. Podmieniono tylko nazwisko, nazwę klucza SSH i nazwę komputera, a w sesji 02 także fragment domeny mojego adresu e-mail. Reszta treści eksportów jest niezmieniona.
 - Uzupełniłem brakujący krok etapu 1: obejrzenie jednej wiadomości z `exercise.csv` (punkt 2).
 - Powtórzyłem etap 2, ponieważ 30.11 przewidywanie i wybór operacji podał agent, a nie ja (punkt 5). Końcowy raport pochodzi z przebiegu z 9.12.
 - 1.12 folder `project/` przeniesiono do `lab1/project/`. Ścieżki z przebiegu z 30.11 w punkcie 2 wskazują dawne położenie.
@@ -37,20 +38,22 @@ Proces zakończył się kodem wyjścia `0`. Pierwszy udokumentowany przebieg da�
 
 Raport odczytano po zakończeniu procesu. Pole `input_file` wskazywało właściwy plik `data/exercise.csv` (ścieżka bezwzględna). Suma kontrolna `input_sha256` była zgodna z wynikiem `shasum -a 256 data/exercise.csv`. W raporcie zapisano również informacje o interpreterze i katalogu roboczym.
 
-Przed uruchomieniem istniał już raport, którego wcześniejszej treści agent nie odczytał. Wynik etapu 1 powiązano jednak z nowym przebiegiem na podstawie kodu wyjścia `0`, komunikatu `Messages: 8; labels: {'ham': 5, 'spam': 3}` oraz czasu modyfikacji pliku (16:55:11). Sama obecność pliku nie potwierdza udanego uruchomienia.
+Przed uruchomieniem istniał już raport z godziny 16:16, którego treści agent nie odczytał. Powstał poza zapisaną sesją i nie wiadomo, z jakiego przebiegu pochodził. Wynik etapu 1 powiązano jednak z nowym przebiegiem na podstawie kodu wyjścia `0`, komunikatu `Messages: 8; labels: {'ham': 5, 'spam': 3}` oraz czasu modyfikacji pliku (16:55:11). Sama obecność pliku nie potwierdza udanego uruchomienia.
 
 **Końcowy raport po etapie 2:** [exercise-summary.json](https://github.com/userofpi/tds/blob/main/lab1/project/results/exercise-summary.json) (przebieg z 9.12, 16:03:59): 8 wiadomości, 4 `ham` i 4 `spam`.
 
 ## 3. Wyjaśnienie fragmentu kodu i mały przypadek
 
-Wybrałem fragment `describe_data.py`, linie 15–23, dotyczący `csv.DictReader` oraz warunku:
+Poprosiłem agenta o krótki fragment „z jakimś mechanizmem”. Zaproponował `describe_data.py`, linie 15–23, a ja ten wybór przyjąłem. Fragment dotyczy `csv.DictReader` oraz warunku:
 
 ```python
 if None in row or any(not value or not value.strip() for value in row.values()):
     raise ValueError(f"Record {number}: missing or extra field.")
 ```
 
-Rozumiem to tak: parser odczytuje rekordy CSV, a nie pojedyncze linie tekstu. Pole w cudzysłowie może zawierać przecinki i znaki nowej linii. Gdy w rekordzie jest za dużo pól, `DictReader` zapisuje nadmiar pod kluczem `None`. Warunek wykrywa także brakujące i puste pola.
+Moimi słowami, z sesji 01: mechanizm CSV patrzy na cudzysłowy, więc to, co jest w cudzysłowie, uzna za całość. Dlatego będą 2 wiadomości, a przecinek tego nie zmienia.
+
+Szczegóły wyjaśnił agent i przyjmuję jego wyjaśnienie: parser odczytuje rekordy CSV, a nie pojedyncze linie tekstu. Pole w cudzysłowie może zawierać przecinki i znaki nowej linii. Gdy w rekordzie jest za dużo pól, `DictReader` zapisuje nadmiar pod kluczem `None`. Warunek wykrywa także brakujące i puste pola.
 
 Przypadek przygotowany w katalogu tymczasowym poza projektem:
 
@@ -66,7 +69,7 @@ m2,Subject: Cheap offer, click now,spam
 
 **Sprawdzenie:** agent uruchomił `describe_data.py` na tym pliku i odczytał wynik parsera. Skrypt zwrócił `Error: Record 2: missing or extra field.` oraz kod wyjścia `1`. Raport `wynik.json` nie powstał.
 
-**Wniosek:** plik ma pięć fizycznych linii i dwa rekordy, ale drugi rekord ma cztery wartości zamiast trzech. Nadmiarowe pole trafia pod klucz `None` i program przerywa działanie. Przecinek w polu `text` nie jest separatorem, jeśli pole jest ujęte w cudzysłów. Numer 2 w komunikacie oznacza drugi rekord, a nie drugą fizyczną linię pliku. Próba nie zmieniła plików projektu.
+**Wniosek**, sformułowany z pomocą agenta: plik ma pięć fizycznych linii i dwa rekordy, ale drugi rekord ma cztery wartości zamiast trzech. Nadmiarowe pole trafia pod klucz `None` i program przerywa działanie. Przecinek w polu `text` nie jest separatorem, jeśli pole jest ujęte w cudzysłów. Numer 2 w komunikacie oznacza drugi rekord, a nie drugą fizyczną linię pliku. Próba nie zmieniła plików projektu.
 
 ## 4. Uruchomienie gotowego testu
 
