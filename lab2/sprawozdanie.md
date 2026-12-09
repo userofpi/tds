@@ -8,7 +8,7 @@
 - [sesje/01-claude-code-lab2.jsonl](sesje/01-claude-code-lab2.jsonl): pierwsza próba z 1.12, przerwana przeze mnie po kilku sekundach (natywny zapis JSONL);
 - [sesje/02-claude-code-lab2.txt](sesje/02-claude-code-lab2.txt): właściwa sesja (1–9.12), eksport `/export` z Claude Code.
 
-Po eksporcie podmieniono tylko adres e-mail na `[e-mail usunięty]` i nazwę komputera na `[usunięte]`. Reszta zapisów jest niezmieniona.
+Po eksporcie podmieniono tylko adres e-mail na `[e-mail usunięty]` i nazwę komputera na `[usunięte]`. Zapis 02 kończy się na poleceniu ponownego eksportu z 9.12, w tym samym miejscu co wcześniej oddany plik JSONL. Pominięto dalszą część dotyczącą zmiany formatu zapisu. Poza tym zapisy są niezmienione.
 
 ## 1. Cel i zakres
 
